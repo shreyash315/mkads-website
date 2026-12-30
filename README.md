@@ -92,7 +92,7 @@ experience in:
 
 ## Author
 
-Developed and maintained by Bobby.
+Developed and maintained by Shreyash Gaikwad.
 
 ## Copyright
 
