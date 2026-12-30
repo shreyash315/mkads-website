@@ -1,0 +1,469 @@
+
+/* ==============================
+   Global Styling
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    --primary-color: #900536;
+    --primary-dark: #6e0028;
+    --text-color: #121212;
+    --white: #ffffff;
+    --background: #f6f3f5;
+    --border-color: #d5d5d5;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--background);
+    padding-top: 70px;
+}
+
+
+/* ==============================
+   Navigation Bar
+============================== */
+
+header {
+    width: 100%;
+    height: 70px;
+    background: var(--white);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+    max-width: 1440px;
+    height: 100%;
+    margin: auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* ==============================
+   Logo and Brand Name
+============================== */
+
+.nav_name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 30px;
+    border-right: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.icon {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+}
+
+.brand_name h1 {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #e8151b;
+}
+
+.brand_name h1 span {
+    color: #2bafef;
+}
+
+.brand_name p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-top: 3px;
+}
+
+
+/* ==============================
+   Navigation Links
+============================== */
+
+.nav_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.nav_button a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav_button a i {
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+
+/* Navigation Hover Animation */
+
+.nav_button a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 3px;
+    width: 0;
+    border-radius: 5px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav_button a:hover,
+.nav_button a.active {
+    color: var(--primary-color);
+}
+
+.nav_button a:hover::after,
+.nav_button a.active::after {
+    width: 100%;
+}
+
+
+/* ==============================
+   Contact and Quote Buttons
+============================== */
+
+.nav_actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.phone_btn,
+.quote_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+
+/* Phone Button */
+
+.phone_btn {
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    background: var(--white);
+}
+
+.phone_btn i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.phone_btn:hover {
+    border-color: var(--primary-color);
+    background: #fff5f8;
+}
+
+
+/* Get a Quote Button */
+
+.quote_btn {
+    color: var(--white);
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 3px 8px rgba(144, 5, 54, 0.15);
+}
+
+.quote_btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   Mobile Elements
+============================== */
+
+.mobile_controls,
+.nav_button .mobile_quote {
+    display: none;
+}
+
+
+/* ==============================
+   Responsive Design
+   Smaller Desktop Screens
+============================== */
+
+@media (max-width: 1350px) {
+
+    .navbar {
+        padding: 0 3%;
+        gap: 15px;
+    }
+
+    .nav_button {
+        gap: 18px;
+    }
+
+    .nav_button a {
+        font-size: 13px;
+    }
+
+    .nav_name {
+        padding-right: 20px;
+    }
+
+    .nav_actions {
+        gap: 10px;
+    }
+
+}
+
+
+/* ==============================
+   Tablet and Mobile Screens
+============================== */
+
+@media (max-width: 1100px) {
+
+    header {
+        height: 65px;
+    }
+
+    body {
+        padding-top: 65px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav_name {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .nav_actions {
+        display: none;
+    }
+
+
+    /* Mobile Controls */
+
+    .mobile_controls {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+
+    /* Mobile Phone Button */
+
+    .mobile_phone {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary-color);
+        color: var(--white);
+        text-decoration: none;
+        font-size: 15px;
+        transition: background 0.3s ease;
+    }
+
+    .mobile_phone:hover {
+        background: var(--primary-dark);
+    }
+
+
+    /* Hamburger Menu */
+
+    .menu_toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 38px;
+        background: none;
+        border: none;
+        font-size: 25px;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+
+    /* Mobile Navigation Menu */
+
+    .nav_button {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0 5%;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.4s ease,
+                    visibility 0.4s ease;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+    }
+
+
+    /* Open Navigation Menu */
+
+    .nav_button.open {
+        max-height: calc(100dvh - 65px);
+        overflow-y: auto;
+        visibility: visible;
+    }
+
+
+    /* Mobile Navigation Links */
+
+    .nav_button a {
+        font-size: 15px;
+        padding: 17px 0;
+        border-bottom: 1px solid #eeeeee;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav_button a::after {
+        display: none;
+    }
+
+
+    /* Mobile Quote Button */
+
+    .nav_button .mobile_quote {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        background: var(--primary-color);
+        color: var(--white);
+        border-radius: 10px;
+        padding: 14px;
+        margin: 20px 0;
+        border: none;
+    }
+
+    .nav_button .mobile_quote i {
+        font-size: 15px;
+    }
+
+    .nav_button .mobile_quote:hover {
+        background: var(--primary-dark);
+        color: var(--white);
+    }
+
+}
+
+
+/* ==============================
+   Small Mobile Screens
+============================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 0 4%;
+        gap: 10px;
+    }
+
+    .icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nav_name {
+        gap: 7px;
+    }
+
+    .brand_name h1 {
+        font-size: 23px;
+    }
+
+    .brand_name p {
+        font-size: 11px;
+    }
+
+    .mobile_controls {
+        gap: 10px;
+    }
+
+    .mobile_phone {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .menu_toggle {
+        font-size: 23px;
+    }
+
+}
+
+
+/* ==============================
+   Extra Small Mobile Screens
+============================== */
+
+@media (max-width: 350px) {
+
+    .icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .brand_name h1 {
+        font-size: 20px;
+    }
+
+    .brand_name p {
+        font-size: 10px;
+    }
+
+    .mobile_controls {
+        gap: 5px;
+    }
+
+}
