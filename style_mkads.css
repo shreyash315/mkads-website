@@ -66,14 +66,20 @@ header {
     align-items: center;
     gap: 10px;
     padding-right: 30px;
-    border-right: 1px solid var(--border-color);
     flex-shrink: 0;
 }
 
 .icon {
-    height: 50px;
-    width: 50px;
+    height: 60px;
+    width: 60px;
     object-fit: contain;
+}
+.name_logo {
+    height: auto;
+    width: 150px;
+    object-fit: contain;
+    margin-top: 5px;
+    margin-left: 10px;
 }
 
 .brand_name h1 {
@@ -86,13 +92,6 @@ header {
 
 .brand_name h1 span {
     color: #2bafef;
-}
-
-.brand_name p {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-top: 3px;
 }
 
 
