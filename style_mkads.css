@@ -46,16 +46,15 @@ header {
 }
 
 .navbar {
-    max-width: 1440px;
+    width: 100%;
+    max-width: none;
     height: 100%;
-    margin: auto;
     padding: 0 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
 }
-
 
 /* ==============================
    Logo and Brand Name
@@ -478,15 +477,13 @@ header {
 }
 
 .hero_container {
-    max-width: 1600px;
+    width: 100%;
     min-height: 450px;
-    margin: auto;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
 }
-
 
 /* ==============================
    Hero Content
@@ -494,7 +491,7 @@ header {
 
 .hero_content {
     width: 48%;
-    padding: 50px 0 50px 6%;
+    padding: 60px 0 60px 6%;
     position: relative;
     z-index: 2;
 }
@@ -636,6 +633,7 @@ header {
     height: 100%;
     object-fit: cover;
     object-position: center;
+    display: block;
 }
 
 
@@ -993,6 +991,51 @@ header {
 
     .services_bar {
         margin-top: -10px;
+    }
+}
+/* Large Desktop Screens */
+
+@media (min-width: 1600px) {
+
+    .hero_container {
+        min-height: 550px;
+    }
+
+    .hero_content h1 {
+        font-size: 70px;
+    }
+
+    .hero_content p {
+        font-size: 20px;
+        max-width: 600px;
+    }
+
+    .hero_tagline {
+        font-size: 15px;
+    }
+
+    .explore_btn,
+    .work_btn {
+        font-size: 16px;
+        padding: 16px 26px;
+    }
+}
+
+/* Ultra Wide Screens */
+
+@media (min-width: 1920px) {
+
+    .hero_container {
+        min-height: 650px;
+    }
+
+    .hero_content h1 {
+        font-size: 80px;
+    }
+
+    .hero_content p {
+        font-size: 22px;
+        max-width: 650px;
     }
 }
 
