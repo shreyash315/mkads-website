@@ -93,8 +93,8 @@
 			"typeName": "user"
 		},
 		{
-			"x": -352.36145172119893,
-			"y": 263.69004308687784,
+			"x": -288.6113071653862,
+			"y": 56.68829836490035,
 			"z": 1,
 			"meta": {},
 			"id": "camera:page:page",
@@ -368,9 +368,7 @@
 		{
 			"followingUserId": null,
 			"opacityForNextShape": 1,
-			"stylesForNextShape": {
-				"tldraw:geo": "rectangle"
-			},
+			"stylesForNextShape": {},
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
@@ -385,7 +383,7 @@
 				"x": 0,
 				"y": 0,
 				"w": 1178.4000244140625,
-				"h": 694.4000244140625
+				"h": 621.6000366210938
 			},
 			"insets": [
 				false,

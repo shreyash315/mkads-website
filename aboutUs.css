@@ -1,0 +1,875 @@
+
+/* ==============================
+   Global Styling
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    --primary-color: #ce015f;
+    --primary-dark: #9e094f;
+    --text-color: #121212;
+    --white: #ffffff;
+    --background: #f6f3f5;
+    --border-color: #d5d5d5;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-color);
+}
+
+
+/* ==============================
+   Navigation Bar
+============================== */
+
+header {
+    width: 100%;
+    height: 70px;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+    width: 100%;
+    height: 100%;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* ==============================
+   Logo and Brand Name
+============================== */
+
+.nav_name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 30px;
+    flex-shrink: 0;
+}
+
+.icon {
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+}
+
+.name_logo {
+    height: auto;
+    width: 150px;
+    object-fit: contain;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.brand_name h1 {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #e8151b;
+}
+
+.brand_name h1 span {
+    color: #2bafef;
+}
+
+
+/* ==============================
+   Navigation Links
+============================== */
+
+.nav_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.nav_button a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav_button a i {
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.nav_button a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 3px;
+    width: 0;
+    border-radius: 5px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav_button a:hover,
+.nav_button a.active {
+    color: var(--primary-color);
+}
+
+.nav_button a:hover::after,
+.nav_button a.active::after {
+    width: 100%;
+}
+
+
+/* ==============================
+   Contact and Quote Buttons
+============================== */
+
+.nav_actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.phone_btn,
+.quote_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.phone_btn {
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    background: var(--white);
+}
+
+.phone_btn i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.phone_btn:hover {
+    border-color: var(--primary-color);
+    background: #fff5f8;
+}
+
+.quote_btn {
+    color: var(--white);
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 3px 8px rgba(144, 5, 54, 0.15);
+}
+
+.quote_btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   Mobile Navigation Elements
+============================== */
+
+.mobile_controls,
+.nav_button .mobile_quote {
+    display: none;
+}
+
+
+/* ==============================
+   About Us Hero Section
+============================== */
+
+.herosection {
+    width: 100%;
+    padding: 30px 5% 50px;
+}
+
+
+/* Breadcrumb */
+
+.hero_location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 25px;
+}
+
+.hero_location a {
+    text-decoration: none;
+    color: #666666;
+}
+
+.hero_location a:hover {
+    color: var(--primary-color);
+}
+
+.hero_location i {
+    font-size: 11px;
+}
+
+
+/* ==============================
+   Two Column Layout
+============================== */
+
+.aboutContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+    width: 100%;
+}
+
+.aboutContent {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero_heading {
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.hero_heading span {
+    color: var(--primary-color);
+}
+
+.aboutContent p {
+    width: 100%;
+    font-size: clamp(15px, 1.15vw, 18px);
+    color: var(--text-color);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   About Us Video
+============================== */
+
+.aboutVideo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero_video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+
+/* ==============================
+   Company Statistics
+============================== */
+
+.establishment {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    background: var(--white);
+    border-radius: 15px;
+    padding: 25px 10px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.estdetails {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 5px 10px;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    border-right: 1px solid var(--border-color);
+}
+
+.estdetails:last-child {
+    border-right: none;
+}
+
+.estdetails i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    font-size: 30px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.estdetails span {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   Why Choose Us
+============================== */
+
+.chooseUs {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 25px;
+    margin-bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ==============================
+   Company Quality Cards
+============================== */
+
+.compQuality {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.pQuality {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 75px;
+    width: 100%;
+    background: #d3579127;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.pQuality i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    flex-shrink: 0;
+    font-size: 26px;
+    color: var(--primary-color);
+}
+
+.pQuality span {
+    line-height: 1.4;
+}
+
+.pQuality:hover {
+    background: #d3579140;
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   Smaller Desktop Screens
+============================== */
+
+/* Laptop and Desktop */
+
+@media (min-width: 1350px) {
+
+    .herosection {
+        width: 100%;
+        padding: 30px 5% 50px;
+    }
+
+    .aboutContainer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 40px;
+    }
+
+    .aboutContent {
+        width: 100%;
+    }
+
+    .aboutVideo {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        align-self: center;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .hero_video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .aboutContent p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+
+/* ==============================
+   Tablet and Mobile Navigation
+============================== */
+
+@media (max-width: 1100px) {
+
+    header {
+        height: 65px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav_name {
+        padding-right: 0;
+    }
+
+    .nav_actions {
+        display: none;
+    }
+
+    .mobile_controls {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .mobile_phone {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary-color);
+        color: var(--white);
+        text-decoration: none;
+        font-size: 15px;
+        transition: background 0.3s ease;
+    }
+
+    .mobile_phone:hover {
+        background: var(--primary-dark);
+    }
+
+    .menu_toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 38px;
+        background: none;
+        border: none;
+        font-size: 25px;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+    .nav_button {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0 5%;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.4s ease,
+                    visibility 0.4s ease;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav_button.open {
+        max-height: calc(100dvh - 65px);
+        overflow-y: auto;
+        visibility: visible;
+    }
+
+    .nav_button a {
+        font-size: 15px;
+        padding: 17px 0;
+        border-bottom: 1px solid #eeeeee;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav_button a::after {
+        display: none;
+    }
+
+    .nav_button .mobile_quote {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        background: var(--primary-color);
+        color: var(--white);
+        border-radius: 10px;
+        padding: 14px;
+        margin: 20px 0;
+        border: none;
+    }
+
+    .nav_button .mobile_quote i {
+        font-size: 15px;
+    }
+
+    .nav_button .mobile_quote:hover {
+        background: var(--primary-dark);
+        color: var(--white);
+    }
+
+}
+
+
+/* ==============================
+   Tablet Hero Layout
+============================== */
+
+@media (max-width: 1000px) {
+
+    .herosection {
+        padding: 25px 5% 40px;
+    }
+
+    .aboutContainer {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .hero_heading {
+        font-size: 34px;
+    }
+
+    .aboutContent p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .aboutVideo {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+    }
+    .hero_video {
+        width: 100%;
+        height: 100%;
+    }
+
+}
+
+
+/* ==============================
+   Mobile Screens
+============================== */
+
+@media (max-width: 600px) {
+
+    .herosection {
+        padding: 20px 4% 30px;
+    }
+
+    .hero_location {
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .hero_heading {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .aboutContent p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .aboutContainer {
+        gap: 20px;
+    }
+
+    /* Statistics: Two columns */
+
+    .establishment {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    .estdetails {
+        padding: 15px 8px;
+        font-size: 13px;
+    }
+
+    .estdetails:nth-child(2) {
+        border-right: none;
+    }
+
+    .estdetails:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .estdetails i {
+        font-size: 28px;
+    }
+
+    .estdetails span {
+        font-size: 17px;
+    }
+
+    /* Quality Cards: Two columns */
+
+    .chooseUs {
+        font-size: 22px;
+        margin-top: 25px;
+    }
+
+    .compQuality {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pQuality {
+        font-size: 12px;
+        min-height: 65px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .pQuality i {
+        font-size: 23px;
+        width: 26px;
+    }
+
+    .aboutVideo {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+    }
+
+    .hero_video {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+
+
+/* ==============================
+   Small Mobile Screens
+============================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 0 4%;
+        gap: 10px;
+    }
+
+    .icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .name_logo {
+        width: 115px;
+        margin-left: 3px;
+    }
+
+    .nav_name {
+        gap: 7px;
+    }
+
+    .mobile_controls {
+        gap: 10px;
+    }
+
+    .mobile_phone {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .menu_toggle {
+        font-size: 23px;
+    }
+
+}
+
+
+/* ==============================
+   Extra Small Mobile Screens
+============================== */
+
+@media (max-width: 350px) {
+
+    .icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .name_logo {
+        width: 95px;
+    }
+
+    .mobile_controls {
+        gap: 5px;
+    }
+
+    .hero_heading {
+        font-size: 27px;
+    }
+
+    .pQuality {
+        font-size: 11px;
+        gap: 5px;
+        padding: 8px;
+    }
+
+}
+/* Large Desktop Screens */
+
+@media (min-width: 1440px) {
+
+    .aboutContent {
+        display: contents;
+    }
+
+    .aboutContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        column-gap: 50px;
+        row-gap: 15px;
+    }
+
+    .hero_heading,
+    .aboutContent p,
+    .establishment {
+        grid-column: 1;
+    }
+
+    .aboutVideo {
+        grid-column: 2;
+        grid-row: 1 / 6;
+        align-self: center;
+    }
+
+    .chooseUs {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 30px;
+        margin-bottom: 5px;
+        font-size: 28px;
+    }
+
+    .compQuality {
+        grid-column: 1 / -1;
+        width: 100%;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .pQuality {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        min-height: 110px;
+        padding: 20px 10px;
+        font-size: 15px;
+    }
+
+    .pQuality i {
+        font-size: 32px;
+        width: auto;
+    }
+}
+
+
+/* Extra Large Desktop Screens */
+
+@media (min-width: 1920px) {
+
+    .compQuality {
+        gap: 20px;
+    }
+
+    .chooseUs {
+        font-size: 32px;
+        margin-top: 40px;
+    }
+
+    .pQuality {
+        min-height: 140px;
+        font-size: 18px;
+        gap: 15px;
+    }
+
+    .pQuality i {
+        font-size: 38px;
+    }
+}
